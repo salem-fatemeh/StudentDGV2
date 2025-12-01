@@ -47,6 +47,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AlertHelper.cs" />
+    <Compile Include="ExtentionMethods.cs" />
     <Compile Include="FrmPersons.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -60,6 +61,7 @@
       <DependentUpon>FrmPerson.cs</DependentUpon>
     </Compile>
     <Compile Include="Genders.cs" />
+    <Compile Include="OperationResult.cs" />
     <Compile Include="PersomManager.cs" />
     <Compile Include="Person.cs" />
     <Compile Include="Program.cs" />

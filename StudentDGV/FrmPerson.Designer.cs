@@ -57,15 +57,16 @@
             this.txtLastName.Location = new System.Drawing.Point(115, 68);
             this.txtLastName.Name = "txtLastName";
             this.txtLastName.Size = new System.Drawing.Size(155, 20);
-            this.txtLastName.TabIndex = 0;
+            this.txtLastName.TabIndex = 1;
             // 
             // txtNationalCode
             // 
             this.txtNationalCode.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.txtNationalCode.Location = new System.Drawing.Point(115, 94);
+            this.txtNationalCode.MaxLength = 10;
             this.txtNationalCode.Name = "txtNationalCode";
             this.txtNationalCode.Size = new System.Drawing.Size(155, 20);
-            this.txtNationalCode.TabIndex = 0;
+            this.txtNationalCode.TabIndex = 2;
             // 
             // label1
             // 
@@ -108,7 +109,7 @@
             this.groupBox1.Name = "groupBox1";
             this.groupBox1.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.groupBox1.Size = new System.Drawing.Size(155, 105);
-            this.groupBox1.TabIndex = 4;
+            this.groupBox1.TabIndex = 3;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "جنسیت";
             // 
@@ -118,7 +119,7 @@
             this.rbtnUnknown.Location = new System.Drawing.Point(34, 72);
             this.rbtnUnknown.Name = "rbtnUnknown";
             this.rbtnUnknown.Size = new System.Drawing.Size(74, 24);
-            this.rbtnUnknown.TabIndex = 1;
+            this.rbtnUnknown.TabIndex = 2;
             this.rbtnUnknown.TabStop = true;
             this.rbtnUnknown.Text = "نامشخص";
             this.rbtnUnknown.UseVisualStyleBackColor = true;
@@ -129,7 +130,7 @@
             this.rbtnWoman.Location = new System.Drawing.Point(60, 49);
             this.rbtnWoman.Name = "rbtnWoman";
             this.rbtnWoman.Size = new System.Drawing.Size(48, 24);
-            this.rbtnWoman.TabIndex = 0;
+            this.rbtnWoman.TabIndex = 1;
             this.rbtnWoman.TabStop = true;
             this.rbtnWoman.Text = "خانم";
             this.rbtnWoman.UseVisualStyleBackColor = true;
@@ -152,7 +153,7 @@
             this.btnAdd.Location = new System.Drawing.Point(199, 260);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(71, 28);
-            this.btnAdd.TabIndex = 5;
+            this.btnAdd.TabIndex = 4;
             this.btnAdd.Text = "اضافه";
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);

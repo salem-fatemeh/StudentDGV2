@@ -46,10 +46,29 @@ namespace StudentDGV
             { 
                 isEdit = true;
             }
-
+           
             Person.FirstName = txtName.Text;
             Person.LastName = txtLastName.Text;
-            Person.NationalCode = txtNationalCode.Text;
+            Person.NationalCode = txtNationalCode.Text;  
+            var result=Person.Validation(); //اعتبارسنجی
+
+            if(result.IsSuccess)
+            { 
+                var nCode = txtNationalCode.Text.Ncodevalidation(); //اعتبارسنجی کدملی
+                if (!nCode.IsSuccess)
+                {
+                    MessageBox.Show(nCode.Message);
+                    Person = null;
+                    return;
+                }
+            }
+
+            else
+            {
+                MessageBox.Show(result.Message);
+                Person=null;
+                return;
+            }
             
             if (rbtnMan.Checked)
                 Person.Gender = Genders.man;
