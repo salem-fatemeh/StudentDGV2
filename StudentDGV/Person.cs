@@ -35,6 +35,20 @@ namespace StudentDGV
                 }
             }
         }
+        public OperationResult Validation()
+        {
+            var isNotNameValid = string.IsNullOrEmpty(FirstName);
+            var isNotLastNameValid = string.IsNullOrEmpty(LastName);
+            var isNotNCodeValid = string.IsNullOrEmpty(NationalCode);
+
+            if (isNotNameValid || isNotLastNameValid || isNotNCodeValid)
+                return OperationResult.Failed("لطفا تمامی اطلاعات را وارد کنید");
+            else
+                return OperationResult.Success();
+            
+
+
+        }
 
     }
 }
