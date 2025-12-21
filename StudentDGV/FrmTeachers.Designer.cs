@@ -29,8 +29,6 @@
         private void InitializeComponent()
         {
             this.dgvTeacher = new System.Windows.Forms.DataGridView();
-            this.splitContainer1 = new System.Windows.Forms.SplitContainer();
-            this.btnNewTeacher = new System.Windows.Forms.Button();
             this.Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colRemove = new System.Windows.Forms.DataGridViewButtonColumn();
             this.colEdit = new System.Windows.Forms.DataGridViewButtonColumn();
@@ -44,6 +42,8 @@
             this.TeachingField = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.GenderText = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.FirstName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.splitContainer1 = new System.Windows.Forms.SplitContainer();
+            this.btnNewTeacher = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTeacher)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -75,35 +75,6 @@
             this.dgvTeacher.Size = new System.Drawing.Size(943, 350);
             this.dgvTeacher.TabIndex = 0;
             this.dgvTeacher.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTeacher_CellContentClick);
-            // 
-            // splitContainer1
-            // 
-            this.splitContainer1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.splitContainer1.Location = new System.Drawing.Point(0, 0);
-            this.splitContainer1.Name = "splitContainer1";
-            this.splitContainer1.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            // 
-            // splitContainer1.Panel1
-            // 
-            this.splitContainer1.Panel1.Controls.Add(this.btnNewTeacher);
-            // 
-            // splitContainer1.Panel2
-            // 
-            this.splitContainer1.Panel2.Controls.Add(this.dgvTeacher);
-            this.splitContainer1.Size = new System.Drawing.Size(943, 418);
-            this.splitContainer1.SplitterDistance = 64;
-            this.splitContainer1.TabIndex = 1;
-            // 
-            // btnNewTeacher
-            // 
-            this.btnNewTeacher.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnNewTeacher.Location = new System.Drawing.Point(12, 12);
-            this.btnNewTeacher.Name = "btnNewTeacher";
-            this.btnNewTeacher.Size = new System.Drawing.Size(42, 38);
-            this.btnNewTeacher.TabIndex = 0;
-            this.btnNewTeacher.Text = "+";
-            this.btnNewTeacher.UseVisualStyleBackColor = true;
-            this.btnNewTeacher.Click += new System.EventHandler(this.btnNewTeacher_Click);
             // 
             // Id
             // 
@@ -187,6 +158,35 @@
             this.FirstName.Name = "FirstName";
             this.FirstName.Visible = false;
             // 
+            // splitContainer1
+            // 
+            this.splitContainer1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.splitContainer1.Location = new System.Drawing.Point(0, 0);
+            this.splitContainer1.Name = "splitContainer1";
+            this.splitContainer1.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            // 
+            // splitContainer1.Panel1
+            // 
+            this.splitContainer1.Panel1.Controls.Add(this.btnNewTeacher);
+            // 
+            // splitContainer1.Panel2
+            // 
+            this.splitContainer1.Panel2.Controls.Add(this.dgvTeacher);
+            this.splitContainer1.Size = new System.Drawing.Size(943, 418);
+            this.splitContainer1.SplitterDistance = 64;
+            this.splitContainer1.TabIndex = 1;
+            // 
+            // btnNewTeacher
+            // 
+            this.btnNewTeacher.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNewTeacher.Location = new System.Drawing.Point(12, 12);
+            this.btnNewTeacher.Name = "btnNewTeacher";
+            this.btnNewTeacher.Size = new System.Drawing.Size(42, 38);
+            this.btnNewTeacher.TabIndex = 0;
+            this.btnNewTeacher.Text = "+";
+            this.btnNewTeacher.UseVisualStyleBackColor = true;
+            this.btnNewTeacher.Click += new System.EventHandler(this.btnNewTeacher_Click);
+            // 
             // FrmTeachers
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -195,6 +195,7 @@
             this.Controls.Add(this.splitContainer1);
             this.Name = "FrmTeachers";
             this.Text = "Teacher";
+            this.Load += new System.EventHandler(this.FrmTeachers_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgvTeacher)).EndInit();
             this.splitContainer1.Panel1.ResumeLayout(false);
             this.splitContainer1.Panel2.ResumeLayout(false);

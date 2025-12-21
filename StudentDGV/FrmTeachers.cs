@@ -13,6 +13,10 @@ namespace StudentDGV
     public partial class FrmTeachers : Form
     {
         TeacherManager teacherManager = new TeacherManager();
+        private void FrmTeachers_Load(object sender, EventArgs e)
+        {
+            FillDGV();
+        }
         public FrmTeachers()
         {
             InitializeComponent();
@@ -62,5 +66,7 @@ namespace StudentDGV
             };
             frmNewTeacher.Show();
         }
+
+        
     }
 }
