@@ -8,8 +8,8 @@ namespace StudentDGV
 {
     public enum Genders:byte
     {
-        unknown=0,
-        man=1,
-        woman=2
+        Unknown=0,
+        Man=1,
+        Woman=2
     }
 }

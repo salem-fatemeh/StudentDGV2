@@ -16,7 +16,7 @@ namespace StudentDGV
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new FrmPersons());
+            Application.Run(new Form1());
         }
     }
 }

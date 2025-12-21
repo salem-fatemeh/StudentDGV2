@@ -11,7 +11,7 @@ namespace StudentDGV
         //public int Id { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
-        public string FullName
+        public virtual string FullName
         {
             get
             {
@@ -26,29 +26,17 @@ namespace StudentDGV
             {
                 switch(Gender)
                 {
-                    case Genders.man:
+                    case Genders.Man:
                         return "آقا";
-                    case Genders.woman:
+                    case Genders.Woman:
                         return "خانم";
                         default:
                         return "نامشخص";
                 }
             }
         }
-        public OperationResult Validation()
-        {
-            var isNotNameValid = string.IsNullOrEmpty(FirstName);
-            var isNotLastNameValid = string.IsNullOrEmpty(LastName);
-            var isNotNCodeValid = string.IsNullOrEmpty(NationalCode);
-
-            if (isNotNameValid || isNotLastNameValid || isNotNCodeValid)
-                return OperationResult.Failed("لطفا تمامی اطلاعات را وارد کنید");
-            else
-                return OperationResult.Success();
-            
-
-
-        }
+        
+        
 
     }
 }

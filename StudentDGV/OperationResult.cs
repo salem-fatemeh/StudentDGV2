@@ -24,11 +24,12 @@ namespace StudentDGV
                 Message = message
             };
         }
-        public static OperationResult Success()
+        public static OperationResult Success(string message="")
         {
             return new OperationResult
             {
-                IsSuccess =true
+                IsSuccess =true,
+                Message = message
             };
         }
     }
