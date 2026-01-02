@@ -16,7 +16,8 @@ namespace StudentDGV
         TeacherManager teacherManager;
         public Teacher teacher { get; set; }
 
-        OperationResult result, nCode,telNumber, Duplicate;
+        OperationResult result, nCode,telNumber;
+        OperationResult<Teacher> duplicate;
         bool isEdit = false;
 
         Action _action;
@@ -43,14 +44,13 @@ namespace StudentDGV
                     rbtnWoman.Checked = true;
 
                 btnAdd.Visible = false;
-                btnAdd_Return.Text = "ذخیره";
+                btnAdd_Return.Text = Messages.Save;
                 btnAdd_Return.Location = label6.Location;
                 btnCancel.Location = label7.Location;
             }
         }
         private void Save()
         {
-            Duplicate = null;
             result = null;
             if (teacher == null)
             {
@@ -68,36 +68,27 @@ namespace StudentDGV
 
             if (!isEdit)
             {
-                Duplicate = teacherManager.isDuplicate(teacher);
-                if (!Duplicate.IsSuccess)
+                duplicate = teacherManager.isDuplicate(teacher);
+                if (duplicate.IsSuccess && duplicate.Data == null)
                 {
-                    MessageBox.Show(Duplicate.Message);
+                    MessageBox.Show(duplicate.Message);
                     return;
                 }
-                result = teacherManager.Add(teacher);
 
-
-                if (result.IsSuccess)
+                if (teacher.IsValid)
                 {
-                    nCode = txtNationalCode.Text.NcodeValidation(); //اعتبارسنجی کدملی
                     telNumber = txtTelNumber.Text.TelNumberValidation();
-                    if (!nCode.IsSuccess)
-                    {
-                        MessageBox.Show(nCode.Message);
-                        teacherManager.RemoveTeacher(teacher);
-                        return;
-                    }
                     if (!telNumber.IsSuccess)
                     {
                            MessageBox.Show(telNumber.Message);
                            teacherManager.RemoveTeacher(teacher);
                            return;
                     }
+                    teacherManager.Add(teacher);
                 }
-                    else
+                else
                 {
-                    MessageBox.Show(result.Message);
-
+                    MessageBox.Show(teacher.Error);
                     return;
                 }
 
@@ -138,31 +129,46 @@ namespace StudentDGV
         private void btnAdd_Click(object sender, EventArgs e)
         {
             Save();
-            _action();
+            if (teacher.IsValid && telNumber.IsSuccess)
+            {
+                _action();
 
-            teacher = null;
-            if (!Duplicate.IsSuccess)
-                return;
-
-            if (result.IsSuccess && nCode.IsSuccess &&telNumber.IsSuccess)
+                teacher = null;
+                if (duplicate.IsSuccess && duplicate.Data == null)
+                    return;
                 ClearTxtsAndRbtns();
+            }
+            else
+            {
+                teacher = null;
+                return;
+            }
         }
         private void btnAdd_Return_Click(object sender, EventArgs e)
         {
             Save();
-            teacher = null;
-            if (!Duplicate.IsSuccess)
-                return;
-            if (!isEdit)
-                _action?.Invoke();
+
+            if (teacher.IsValid && telNumber.IsSuccess)
+            {
+                if (!isEdit)
+                    _action?.Invoke();
+                else
+                {
+                    DialogResult = DialogResult.OK;
+                    return;
+                }
+
+                teacher = null;
+                if (duplicate.IsSuccess && duplicate.Data == null)
+                    return;
+                this.Close();
+            }
             else
             {
-                DialogResult = DialogResult.OK;
+                teacher = null;
                 return;
             }
-            
-            if (result.IsSuccess && nCode.IsSuccess && telNumber.IsSuccess)
-                this.Close();
+                
         }
     }
 }

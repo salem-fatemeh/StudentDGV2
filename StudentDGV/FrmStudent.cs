@@ -15,7 +15,9 @@ namespace StudentDGV
         StudentManager studentManager;
         public Student student { get; set; }
 
-        OperationResult result , nCode ,studentCode, Duplicate;
+        OperationResult result  ,studentCode;
+        OperationResult<Student> duplicate;
+
         bool isEdit=false;
 
         Action _action;
@@ -40,7 +42,7 @@ namespace StudentDGV
                     rbtnWoman.Checked=true;
 
                 btnAdd.Visible = false;
-                btnAdd_Return.Text = "ذخیره";
+                btnAdd_Return.Text = Messages.Save;
                 btnAdd_Return.Location = label6.Location;
                 btnCancel.Location = label7.Location;
             }
@@ -63,39 +65,31 @@ namespace StudentDGV
 
             if (!isEdit)
             {
-                Duplicate=studentManager.isDuplicate(student);
-                if (!Duplicate.IsSuccess)
+                duplicate = studentManager.isDuplicate(student);
+                if (duplicate.IsSuccess && duplicate.Data==null)
                 {
-                    MessageBox.Show(Duplicate.Message);
+                    MessageBox.Show(duplicate.Message);
                     return;
                 }
-                result = studentManager.Add(student);
 
-                
-                    if (result.IsSuccess)
-                    {
-                        nCode = txtNationalCode.Text.NcodeValidation(); //اعتبارسنجی کدملی
-                        studentCode = txtStudentCode.Text.StudentCodeValidation();
-                        if (!nCode.IsSuccess)
-                        {
-                            MessageBox.Show(nCode.Message);
-                            studentManager.RemoveStudent(student);
-                            return;
-                        }
-                        if (!studentCode.IsSuccess)
-                        {
-                            MessageBox.Show(studentCode.Message);
-                            studentManager.RemoveStudent(student);
-                            return;
-                        }
-                    }
-                    else
-                    {
-                        MessageBox.Show(result.Message);
+                if (student.IsValid)
+                {
+                    studentCode = txtStudentCode.Text.StudentCodeValidation();
 
+                    if (!studentCode.IsSuccess)
+                    {
+                        MessageBox.Show(studentCode.Message);
+                        studentManager.RemoveStudent(student);
                         return;
                     }
-               
+                    studentManager.Add(student);
+
+                }
+                else
+                {
+                    MessageBox.Show(student.Error);
+                    return;
+                }
             }
             
             if (rbtnMan.Checked)
@@ -114,12 +108,6 @@ namespace StudentDGV
             else
                 student.Grade = Grade.gradeUnknown;
         }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void ClearTxtsAndRbtns()
         {
             foreach (Control item in this.Controls)
@@ -140,30 +128,43 @@ namespace StudentDGV
         private void btnAdd_Click(object sender, EventArgs e)
         {
             Save();
-            _action();
-            
-            student = null;
-            if (!Duplicate.IsSuccess)
-                return;
+            if (student.IsValid && studentCode.IsSuccess)
+            {
+                _action();
 
-            if (result.IsSuccess && nCode.IsSuccess && studentCode.IsSuccess)
+                student = null;
+                if (duplicate.IsSuccess && duplicate.Data == null)
+                    return;
                 ClearTxtsAndRbtns();
+            }
+            else
+            {
+                student = null;
+                return;
+            }
         }
         private void btnAdd_Return_Click(object sender, EventArgs e)
         {
             Save();
-            if (!isEdit)
-                _action?.Invoke();
+            if (student.IsValid && studentCode.IsSuccess)
+            {
+                if (!isEdit)
+                    _action?.Invoke();
+                else
+                {
+                    DialogResult = DialogResult.OK;
+                    return;
+                }
+                student = null;
+                if (duplicate.IsSuccess && duplicate.Data == null)
+                    return;
+                this.Close();
+            }
             else
             {
-                DialogResult = DialogResult.OK;
+                student = null;
                 return;
             }
-                student = null;
-            if (!Duplicate.IsSuccess)
-                return;
-            if (result.IsSuccess && nCode.IsSuccess && studentCode.IsSuccess) 
-                this.Close();
         }
     }
 }

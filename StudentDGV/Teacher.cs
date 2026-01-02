@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,7 +9,11 @@ namespace StudentDGV
 {
     public class Teacher:Person
     {
+        [Required(ErrorMessage ="لطفا شماره تلفن را وارد کنید")]
+        [DgvDisplayName("شماره تلفن")]
         public string TelNumber { get; set; }
+        [Required(ErrorMessage ="لطفا آدرس را وارد کنید")]
+        [DgvDisplayName("آدرس")]
         public string Address { get; set; }
         public TeachingField teachingField { get; set; }
 
@@ -18,7 +23,7 @@ namespace StudentDGV
                 return other.TelNumber == TelNumber || other.NationalCode == NationalCode;
             return false;
         }
-
+        [DgvDisplayName("رشته")]
         public string TeachingFieldText
         {
             get
@@ -36,19 +41,6 @@ namespace StudentDGV
                 }
             }
         }
-        public OperationResult Validation()
-        {
-            var isNotNameValid = string.IsNullOrEmpty(FirstName);
-            var isNotLastNameValid = string.IsNullOrEmpty(LastName);
-            var isNotNCodeValid = string.IsNullOrEmpty(NationalCode);
-            var isTelNumber = string.IsNullOrEmpty(TelNumber);
-            var isAddress = string.IsNullOrEmpty(Address);
-
-
-            if (isNotNameValid || isNotLastNameValid || isNotNCodeValid || isTelNumber|| isAddress)
-                return OperationResult.Failed("لطفا تمامی اطلاعات را وارد کنید");
-            else
-                return OperationResult.Success();
-        }
+       
     }
 }

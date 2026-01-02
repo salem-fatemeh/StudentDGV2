@@ -26,12 +26,15 @@ namespace StudentDGV
         private void FillDGV()
         {
             dgvStudent.DataSource = studentManager.GetStudent().ToList();
+            dgvStudent.BuildColumn<Student>();
         }
 
         private void dgvStudent_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
                 return;
+            
+
             if (e.ColumnIndex == dgvStudent.Columns[ColDelete.Name].Index)
             {
                 var result = AlertHelper.Question("Are you sure to delete this student?");
@@ -50,7 +53,7 @@ namespace StudentDGV
                 var student = dgvStudent.Rows[e.RowIndex].DataBoundItem as Student;
                 var frmNewStudent = new FrmStudent(FillDGV)
                 {
-                    Text = $"ویرایش{student.FullName}",
+                    Text = $"{Messages.Edit}{student.FullName}",
                     student = student
                 };
                 if (frmNewStudent.ShowDialog() == DialogResult.OK)
@@ -63,7 +66,7 @@ namespace StudentDGV
         {
             var frmNewStudent = new FrmStudent(FillDGV)
             {
-                Text = "شخص جدید"
+                Text = Messages.NewStudent
                 
             };
             frmNewStudent.Show();

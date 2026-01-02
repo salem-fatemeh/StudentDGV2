@@ -25,12 +25,13 @@ namespace StudentDGV
         private void FillDGV()
         {
             dgvTeacher.DataSource = teacherManager.GetTeacher().ToList();
+            dgvTeacher.BuildColumn<Teacher>();
         }
         private void dgvTeacher_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
                 return;
-            if (e.ColumnIndex == dgvTeacher.Columns[colRemove.Name].Index)
+            if (e.ColumnIndex == dgvTeacher.Columns[ColDelete.Name].Index)
             {
                 var result = AlertHelper.Question("Are you sure to delete this teacher?");
                 if (result == DialogResult.No)
@@ -43,7 +44,7 @@ namespace StudentDGV
                     FillDGV();
                 }
             }
-            else if (e.ColumnIndex == dgvTeacher.Columns[colEdit.Name].Index)
+            else if (e.ColumnIndex == dgvTeacher.Columns[ColEdit.Name].Index)
             {
                 var teacher = dgvTeacher.Rows[e.RowIndex].DataBoundItem as Teacher;
                 var frmNewTeacher = new FrmTeacher(FillDGV)

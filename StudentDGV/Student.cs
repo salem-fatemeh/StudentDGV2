@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,8 +9,12 @@ namespace StudentDGV
 {
     public class Student : Person
     {
+        [Required(ErrorMessage = "لطفا کد دانش آموزی را وارد کنید")]
+        [DgvDisplayName("کد دانش آموز")]
         public string StudentCode { get; set; }
+        
         public Grade Grade { get; set; }
+        [DgvDisplayName("مقطع تحصیلی")]
         public string GradeText
         {
             get
@@ -27,13 +32,7 @@ namespace StudentDGV
                 }
             }
         }
-        public override string FullName 
-            {
-                get
-                {
-                    return $"{FirstName} {LastName}";
-                }
-            }
+        
         public override string ToString()
         {
             return $"{FullName} {StudentCode} {NationalCode}";
@@ -44,18 +43,6 @@ namespace StudentDGV
                 return other.StudentCode == StudentCode || other.NationalCode==NationalCode;
             return false;
         }
-        public OperationResult Validation()
-        {
-            var isNotNameValid = string.IsNullOrEmpty(FirstName);
-            var isNotLastNameValid = string.IsNullOrEmpty(LastName);
-            var isNotNCodeValid = string.IsNullOrEmpty(NationalCode);
-            var isStudentCode = string.IsNullOrEmpty(StudentCode);
-
-
-            if (isNotNameValid || isNotLastNameValid || isNotNCodeValid || isStudentCode)
-                return OperationResult.Failed("لطفا تمامی اطلاعات را وارد کنید");
-            else
-                return OperationResult.Success();
-        }
+       
     }
 }

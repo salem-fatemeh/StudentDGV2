@@ -18,26 +18,19 @@ namespace StudentDGV
         {
             return teachers;
         }
-        internal OperationResult Add(Teacher teacher)
+        internal void Add(Teacher teacher)
         {
-            var result = teacher.Validation();
-            if (!result.IsSuccess)
-                return result;
-            else
-            {
-                teachers.Add(teacher);
-                return result;
-            }
-
+            teachers.Add(teacher);
+            return;
         }
-        public OperationResult isDuplicate(Teacher teacher)
+        public OperationResult<Teacher> isDuplicate(Teacher teacher)
         {
             foreach (var item in teachers)
             {
                 if (teacher.Equals(item))
-                    return OperationResult.Failed("کدملی یا شماره تلفن تکراری است!");
+                    return OperationResult<Teacher>.Success(Messages.DuplicateNCodeOrPNamber);
             }
-            return OperationResult.Success();
+            return OperationResult<Teacher>.Success("",teacher);
         }
         internal void RemoveTeacher(Teacher teacher)
         {

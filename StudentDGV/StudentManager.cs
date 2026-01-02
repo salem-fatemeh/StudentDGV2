@@ -18,26 +18,26 @@ namespace StudentDGV
         {
             return students;
         }
-        internal OperationResult Add(Student student)
+        internal void Add(Student student)
         {
-            var result=student.Validation();
-            if (!result.IsSuccess)
-                return result;
-            else
-            {
-                students.Add(student);
-                return result;
-            }
-            
+            students.Add(student);
+            return;
         }
-        public OperationResult isDuplicate(Student student)
+        public OperationResult<Student> isDuplicate(Student student)
         {
-            foreach (var item in students)
+            try
             {
-                if (student.Equals(item))
-                    return OperationResult.Failed("کدملی یا کد دانش آموزی تکراری است!");
+                foreach (var item in students)
+                {
+                    if (student.Equals(item))
+                        return OperationResult<Student>.Success(Messages.DuplicateNCodeOrSCode);
+                }
+                return OperationResult<Student>.Success("", student);
             }
-            return OperationResult.Success();
+            catch (Exception e)
+            {
+                return OperationResult<Student>.Failed(Messages.SystemError);
+            }
         }
         internal void RemoveStudent(Student student)
         {

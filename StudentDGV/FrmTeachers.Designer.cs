@@ -29,21 +29,10 @@
         private void InitializeComponent()
         {
             this.dgvTeacher = new System.Windows.Forms.DataGridView();
-            this.Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colRemove = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.colEdit = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.FullName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.NationalCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TelNumber = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Address = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Gender = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.LastName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TeachingFieldText = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TeachingField = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.GenderText = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.FirstName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.splitContainer1 = new System.Windows.Forms.SplitContainer();
             this.btnNewTeacher = new System.Windows.Forms.Button();
+            this.ColDelete = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.ColEdit = new System.Windows.Forms.DataGridViewButtonColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvTeacher)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.splitContainer1)).BeginInit();
             this.splitContainer1.Panel1.SuspendLayout();
@@ -55,19 +44,8 @@
             // 
             this.dgvTeacher.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvTeacher.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.Id,
-            this.colRemove,
-            this.colEdit,
-            this.FullName,
-            this.NationalCode,
-            this.TelNumber,
-            this.Address,
-            this.Gender,
-            this.LastName,
-            this.TeachingFieldText,
-            this.TeachingField,
-            this.GenderText,
-            this.FirstName});
+            this.ColDelete,
+            this.ColEdit});
             this.dgvTeacher.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvTeacher.Location = new System.Drawing.Point(0, 0);
             this.dgvTeacher.Name = "dgvTeacher";
@@ -75,88 +53,6 @@
             this.dgvTeacher.Size = new System.Drawing.Size(943, 350);
             this.dgvTeacher.TabIndex = 0;
             this.dgvTeacher.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTeacher_CellContentClick);
-            // 
-            // Id
-            // 
-            this.Id.DataPropertyName = "Id";
-            this.Id.HeaderText = "ردیف";
-            this.Id.Name = "Id";
-            // 
-            // colRemove
-            // 
-            this.colRemove.DataPropertyName = "colRemove";
-            this.colRemove.HeaderText = "حذف";
-            this.colRemove.Name = "colRemove";
-            // 
-            // colEdit
-            // 
-            this.colEdit.DataPropertyName = "colEdit";
-            this.colEdit.HeaderText = "ویرایش";
-            this.colEdit.Name = "colEdit";
-            // 
-            // FullName
-            // 
-            this.FullName.DataPropertyName = "FullName";
-            this.FullName.HeaderText = "نام";
-            this.FullName.Name = "FullName";
-            // 
-            // NationalCode
-            // 
-            this.NationalCode.DataPropertyName = "NationalCode";
-            this.NationalCode.HeaderText = "کدملی";
-            this.NationalCode.Name = "NationalCode";
-            // 
-            // TelNumber
-            // 
-            this.TelNumber.DataPropertyName = "TelNumber";
-            this.TelNumber.HeaderText = "شماره موبایل";
-            this.TelNumber.Name = "TelNumber";
-            // 
-            // Address
-            // 
-            this.Address.DataPropertyName = "Address";
-            this.Address.HeaderText = "آدرس";
-            this.Address.Name = "Address";
-            // 
-            // Gender
-            // 
-            this.Gender.DataPropertyName = "Gender";
-            this.Gender.HeaderText = "جنسیت اینام";
-            this.Gender.Name = "Gender";
-            this.Gender.Visible = false;
-            // 
-            // LastName
-            // 
-            this.LastName.DataPropertyName = "LastName";
-            this.LastName.HeaderText = "نام خانوادگی";
-            this.LastName.Name = "LastName";
-            this.LastName.Visible = false;
-            // 
-            // TeachingFieldText
-            // 
-            this.TeachingFieldText.DataPropertyName = "TeachingFieldText";
-            this.TeachingFieldText.HeaderText = "رشته";
-            this.TeachingFieldText.Name = "TeachingFieldText";
-            // 
-            // TeachingField
-            // 
-            this.TeachingField.DataPropertyName = "TeachingField";
-            this.TeachingField.HeaderText = "رشته";
-            this.TeachingField.Name = "TeachingField";
-            this.TeachingField.Visible = false;
-            // 
-            // GenderText
-            // 
-            this.GenderText.DataPropertyName = "GenderText";
-            this.GenderText.HeaderText = "جنسیت";
-            this.GenderText.Name = "GenderText";
-            // 
-            // FirstName
-            // 
-            this.FirstName.DataPropertyName = "FirstName";
-            this.FirstName.HeaderText = "نام";
-            this.FirstName.Name = "FirstName";
-            this.FirstName.Visible = false;
             // 
             // splitContainer1
             // 
@@ -187,6 +83,18 @@
             this.btnNewTeacher.UseVisualStyleBackColor = true;
             this.btnNewTeacher.Click += new System.EventHandler(this.btnNewTeacher_Click);
             // 
+            // ColDelete
+            // 
+            this.ColDelete.DataPropertyName = "ColDelete";
+            this.ColDelete.HeaderText = "حذف";
+            this.ColDelete.Name = "ColDelete";
+            // 
+            // ColEdit
+            // 
+            this.ColEdit.DataPropertyName = "ColEdit";
+            this.ColEdit.HeaderText = "ویرایش";
+            this.ColEdit.Name = "ColEdit";
+            // 
             // FrmTeachers
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -210,18 +118,7 @@
         private System.Windows.Forms.DataGridView dgvTeacher;
         private System.Windows.Forms.SplitContainer splitContainer1;
         private System.Windows.Forms.Button btnNewTeacher;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Id;
-        private System.Windows.Forms.DataGridViewButtonColumn colRemove;
-        private System.Windows.Forms.DataGridViewButtonColumn colEdit;
-        private System.Windows.Forms.DataGridViewTextBoxColumn FullName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn NationalCode;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TelNumber;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Address;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Gender;
-        private System.Windows.Forms.DataGridViewTextBoxColumn LastName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TeachingFieldText;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TeachingField;
-        private System.Windows.Forms.DataGridViewTextBoxColumn GenderText;
-        private System.Windows.Forms.DataGridViewTextBoxColumn FirstName;
+        private System.Windows.Forms.DataGridViewButtonColumn ColDelete;
+        private System.Windows.Forms.DataGridViewButtonColumn ColEdit;
     }
 }
